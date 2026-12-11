@@ -3,32 +3,86 @@
 [![All Contributors](https://img.shields.io/badge/all_contributors-2-orange.svg?style=flat-square)](#contributors-)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
+Git Pills is a small documentation site of short Git lessons: one command or concept at a time. It is a static site built with [VitePress](https://vitepress.vuejs.org/) 0.15 and Vue 3.
+
+The upstream project is [onebeyond/git-pills](https://github.com/onebeyond/git-pills), originally published as `guidesmiths/git-pills`. The live site from that repository is [https://onebeyond.github.io/git-pills/](https://onebeyond.github.io/git-pills/). This fork is [AndrewVaughan01/git-pills](https://github.com/AndrewVaughan01/git-pills).
+
+## Requirements
+
+- Node.js 16 or newer. Install and production build were checked on Node 16, 20, and 22.
+- [Yarn 1 (Classic)](https://classic.yarnpkg.com/), matching the committed `yarn.lock`. This repo uses the Yarn v1 lockfile format.
+
+No environment variables are required to install, develop, or build.
+
 ## Install
-`yarn`
 
-## Dev
-`yarn dev`
+From the repository root:
 
-Serve the site in the local server.
+```bash
+yarn install --frozen-lockfile
+```
 
+## Develop
+
+```bash
+yarn dev
+```
+
+VitePress prints the local URL when the dev server starts. Routes are prefixed with `/git-pills/` because `base` in the site config is set for GitHub Pages.
 
 ## Build
-`yarn build`
 
-Command to build the project, placed at `.vitepress/dist`.
+```bash
+yarn build
+```
 
-## Serve
-### Testing the project locally.
-`yarn serve`
+The static site is written to `docs/.vitepress/dist`.
 
-Once you've built the project, you may test them locally by running `yarn serve` command.
+## Preview a production build
+
+```bash
+yarn build
+yarn serve
+```
+
+`yarn serve` hosts `docs/.vitepress/dist` at http://localhost:5000.
+
+## Test
+
+There is no automated test suite and no `yarn test` script. Check a change by running `yarn build`, then `yarn serve`, and reading the page you edited.
+
+## Project structure
 
 ```
-$ yarn build
-$ yarn serve
+docs/                         Site content (VitePress)
+  index.md                    Home page
+  how-to/                     How to add a pill
+  pills/                      Lesson pages
+  public/                     Files served as-is (favicon and the logos the theme uses)
+  .vitepress/config.js        Site title, base path, nav, and edit links
+  .vitepress/theme/           Default theme plus brand colors
+logos/                        Brand artwork, including variants the site does not display
+.github/workflows/            Install, build, and deploy to the gh-pages branch
 ```
-The serve command will start a local static web server that serves the files from `.vitepress/dist` at http://localhost:5000.  
-It's an easy way to check if the production build looks OK in your local environment.
+
+`docs/public/logo_large.png` and `docs/public/logo_small.png` are the same files as the copies in `logos/`. The site serves the `docs/public` copies (the home page hero uses `/logo_small.png`). The home page social image points at `logos/logo_large.png` in the Git repository. The other files in `logos/` (SVG, icon-only, and white variants) are brand sources and are not referenced by the site.
+
+## Configuration
+
+All site settings are in `docs/.vitepress/config.js`. Nothing is read from the environment.
+
+- `base` is `/git-pills/`, the GitHub Pages prefix.
+- `themeConfig.repo` is `guidesmiths/git-pills`. That value sets the header GitHub link and the "Edit this page" target. GitHub redirects the old GuideSmiths org to One Beyond, so those links still resolve to the upstream repository.
+- `themeConfig.docsDir` is `docs` and `themeConfig.docsBranch` is `main`. Edit links use both.
+- `themeConfig.nav` is the Home, Pills, and How to links.
+
+Algolia search is present only as a comment. If you turn it on, the fields are `apiKey` and `indexName`. Both are empty today. Do not commit a real API key.
+
+`.github/workflows/build-deploy.yml` installs dependencies and builds the site on pull requests and on pushes to `main`. A push to `main` also publishes `docs/.vitepress/dist` to the `gh-pages` branch. The workflow does not use repository secrets.
+
+## Adding a pill
+
+Add a Markdown file under `docs/pills/`, then link it from `docs/pills/index.md` in alphabetical order within Basic, Medium, or Advanced. The contributor steps are written up in [docs/how-to/index.md](docs/how-to/index.md). That page says `/pills`; the files on disk live in `docs/pills`.
 
 ## Contributors ✨
 
