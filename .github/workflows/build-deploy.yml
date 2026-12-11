@@ -4,6 +4,10 @@ on:
     branches: [ main ]
   pull_request:
 
+# The deploy step pushes the built site to gh-pages. The default token is read-only.
+permissions:
+  contents: write
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest

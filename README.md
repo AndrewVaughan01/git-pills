@@ -78,7 +78,7 @@ All site settings are in `docs/.vitepress/config.js`. Nothing is read from the e
 
 Algolia search is present only as a comment. If you turn it on, the fields are `apiKey` and `indexName`. Both are empty today. Do not commit a real API key.
 
-`.github/workflows/build-deploy.yml` installs dependencies and builds the site on pull requests and on pushes to `main`. A push to `main` also publishes `docs/.vitepress/dist` to the `gh-pages` branch. The workflow does not use repository secrets.
+`.github/workflows/build-deploy.yml` installs dependencies and builds the site on pull requests and on pushes to `main`. A push to `main` also publishes `docs/.vitepress/dist` to the `gh-pages` branch. That publish uses the workflow's built-in `GITHUB_TOKEN` with contents write access. The workflow does not use repository secrets.
 
 ## Adding a pill
 
