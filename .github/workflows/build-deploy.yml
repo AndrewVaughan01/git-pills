@@ -2,6 +2,7 @@ name: Build and Deploy
 on:
   push:
     branches: [ main ]
+  pull_request:
 
 jobs:
   build-and-deploy:
@@ -22,6 +23,7 @@ jobs:
           yarn build
 
       - name: Deploy 🚀
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: JamesIves/github-pages-deploy-action@v4.7.3
         with:
           branch: gh-pages
