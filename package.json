@@ -1,14 +1,20 @@
 {
   "name": "git-pills",
   "version": "1.0.0",
+  "description": "A VitePress site of short Git lessons, one concept at a time.",
+  "private": true,
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "serve": "vitepress serve docs"
   },
-  "repository": "git@github.com:guidesmiths/git-pills.git",
+  "repository": "https://github.com/AndrewVaughan01/git-pills.git",
   "author": "Jorge Baumann <jorge.baumann@guidesmiths.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "packageManager": "yarn@1.22.22",
   "devDependencies": {
     "vitepress": "^0.15.4"
   }
